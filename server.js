@@ -8,7 +8,7 @@ const jwt = require("jsonwebtoken");
 const https = require("https");
 const path = require("path");
 const fs = require("fs");
-const mercadoAuth = require("./utils/mlAuth");
+const mlAuth = require("./utils/mlAuth");
 
 // R O U T E S //
 
@@ -50,7 +50,7 @@ app.get("/verify", async (req, res, next) => {
 		let connected = false;
 
 		try {
-			const tokens = await mercadoAuth.getTokens();
+			const tokens = await mlAuth.getTokens();
 			connected = Boolean(tokens?.access_token && tokens?.refresh_token);
 		} catch (error) {
 			console.error("Could not read Mercado Libre tokens from database", {
@@ -118,7 +118,7 @@ const sslServer = https.createServer(
 	app,
 );
 
-mercadoAuth.start();
+mlAuth.start();
 
 sslServer.listen(process.env.NODEPORT, () =>
 	console.log(
