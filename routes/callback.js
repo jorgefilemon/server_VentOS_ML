@@ -23,7 +23,7 @@ router.get("/", async (req, res) => {
 		return res.status(500).send("Unable to connect Mercado Libre. Please try again.");
 	}
 
-	res.redirect("http://localhost:3000/");
+	res.redirect(process.env.FRONTEND_URL || "http://localhost/");
 });
 
 module.exports = router;

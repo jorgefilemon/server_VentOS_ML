@@ -1,5 +1,5 @@
 const express = require("express");
-require("dotenv").config();
+require("dotenv").config({ path: require("path").join(__dirname, ".env") });
 const app = express();
 const cors = require("cors");
 const cookieParser = require("cookie-parser"); // to parse the cookie
@@ -33,7 +33,7 @@ app.use(cookieParser());
 app.use(
 	cors({
 		credentials: true, // so axios can work.
-		origin: ["http://localhost:3000"],
+		origin: ["http://localhost", "http://localhost:3000"],
 		methods: ["GET", "POST"],
 	}),
 );
